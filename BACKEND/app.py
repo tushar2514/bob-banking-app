@@ -102,7 +102,7 @@ def withdraw():
     if request.method == "POST":
         raw = request.form.get("amount", "").strip()
         if not raw:
-            flash("Amount is required.", "danger")
+            flash("Amount is required", "danger")
             return render_template("withdraw.html", balance=balance), 400
         try:
             amount = float(raw)
@@ -110,7 +110,10 @@ def withdraw():
             flash("Invalid amount \u2014 please enter a number.", "danger")
             return render_template("withdraw.html", balance=balance), 400
         if amount <= 0:
-            flash("Withdrawal amount must be greater than zero.", "danger")
+            flash("Amount must be greater than zero", "danger")
+            return render_template("withdraw.html", balance=balance), 400
+        if amount > balance:
+            flash("Insufficient funds", "danger")
             return render_template("withdraw.html", balance=balance), 400
         try:
             ok, result = account_module.withdraw(user_id, amount)
