@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — BankApp{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-8 col-lg-6">
+    <h2 class="mb-4">Welcome, <strong>{{ session['username'] | title }}</strong>!</h2>
+    <div class="card balance-card shadow-sm mb-4">
+      <div class="card-body">
+        <p class="text-muted mb-1 small text-uppercase">Available Balance</p>
+        <h1 class="display-5 fw-bold text-primary mb-0">
+          &pound;{{ "%.2f" | format(balance) }}
+        </h1>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6">
+        <a href="{{ url_for('deposit') }}" class="btn btn-success btn-lg w-100">&#11014; Deposit Funds</a>
+      </div>
+      <div class="col-6">
+        <a href="{{ url_for('withdraw') }}" class="btn btn-warning btn-lg w-100 text-dark">&#11015; Withdraw Funds</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

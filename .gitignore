@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# SQLite database
+*.db
+
+# Test cache
+.pytest_cache/
+
+# Bob config (contains secrets)
+.bob/
+
+# Docs
+docs/
+
+# OS
+.DS_Store
+Thumbs.db

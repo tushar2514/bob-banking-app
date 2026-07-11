@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} — BankApp{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6 text-center">
+    <div class="card shadow-sm border-danger">
+      <div class="card-body p-5">
+        <h1 class="display-1 text-danger fw-bold">{{ code }}</h1>
+        <p class="lead mb-4">{{ message }}</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Return to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
